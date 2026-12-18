@@ -18,7 +18,7 @@ opencode --version
 
 ## 3. 创建项目配置
 
-进入可信项目，在根目录创建 `opencode.json`。若已有配置，将 `lantis` 合并到 `provider` 中并更新 `model`。替换**两处** `YOUR_CHAT_MODEL_ID`。示例基址为 `https://getlantis.ai/v1`，实际以控制台为准；适配器会追加 `/chat/completions`。
+进入可信项目，在根目录创建 `opencode.json`。若已有配置，将 `lantis` 合并到 `provider` 中并更新 `model`。替换**两处** `YOUR_CHAT_MODEL_ID`。基址为 `https://api.getlantis.ai/v1`；适配器会追加 `/chat/completions`。
 
 ```json
 {
@@ -28,7 +28,7 @@ opencode --version
     "lantis": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Lantis",
-      "options": { "baseURL": "https://getlantis.ai/v1" },
+      "options": { "baseURL": "https://api.getlantis.ai/v1" },
       "models": {
         "YOUR_CHAT_MODEL_ID": { "name": "Lantis Chat" }
       }

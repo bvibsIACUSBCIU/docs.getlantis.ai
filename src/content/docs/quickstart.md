@@ -7,10 +7,10 @@ description: Send your first Chat Completions request to Lantis with curl, Pytho
 
 Open [API keys](https://getlantis.ai/console/token) and create a key for development. In [Models and pricing](https://getlantis.ai/pricing), find a model that supports Chat Completions and check that your key has access. Copy its exact ID, not its display name.
 
-In Bash, replace `YOUR_MODEL_ID` with that ID. The example uses `https://getlantis.ai/v1` as the base URL. **If your console shows a different address, use the one in the console.** Paste the key at the hidden prompt, without `Bearer`.
+In Bash, replace `YOUR_MODEL_ID` with that ID. Use `https://api.getlantis.ai/v1` as the API base URL. Paste the key at the hidden prompt, without `Bearer`.
 
 ```bash
-export LANTIS_BASE_URL='https://getlantis.ai/v1'
+export LANTIS_BASE_URL='https://api.getlantis.ai/v1'
 export LANTIS_MODEL='YOUR_MODEL_ID'
 read -rsp 'LANTIS_API_KEY: ' LANTIS_API_KEY; echo
 export LANTIS_API_KEY

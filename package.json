@@ -2,11 +2,15 @@
   "name": "lantis-docs",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.23.4" },
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy:check": "npm run build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy",
     "astro": "astro"
   },
   "dependencies": {
@@ -14,5 +18,8 @@
     "@astrojs/starlight": "^0.43.3",
     "astro": "^7.5.2",
     "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
   }
 }

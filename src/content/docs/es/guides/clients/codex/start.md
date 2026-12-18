@@ -46,7 +46,7 @@ notepad "$env:CODEX_HOME\config.toml"
 
 ## Guarda la configuración
 
-Pega este bloque en el **editor**, no en la terminal. Sustituye `YOUR_RESPONSES_MODEL_ID` y usa la URL base de la consola si difiere de `https://getlantis.ai/v1`.
+Pega este bloque en el **editor**, no en la terminal. Sustituye `YOUR_RESPONSES_MODEL_ID` y usa la URL base `https://api.getlantis.ai/v1`.
 
 ```toml
 model_provider = "lantis"
@@ -54,7 +54,7 @@ model = "YOUR_RESPONSES_MODEL_ID"
 
 [model_providers.lantis]
 name = "Lantis"
-base_url = "https://getlantis.ai/v1"
+base_url = "https://api.getlantis.ai/v1"
 wire_api = "responses"
 env_key = "LANTIS_API_KEY"
 ```

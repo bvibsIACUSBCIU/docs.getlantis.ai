@@ -15,14 +15,14 @@ Authorization: Bearer YOUR_LANTIS_API_KEY
 2. Copy the value once and put it in your local secret store. Do not paste it into source code, a browser bundle, or a public issue.
 3. Check the [pricing page](https://getlantis.ai/pricing) for the exact model ID your account can use.
 
-For the examples below, use the API base URL shown by the console. The default example is `https://getlantis.ai/v1`.
+The Lantis API base URL is `https://api.getlantis.ai/v1`.
 
 ## Set the key locally
 
 Use a hidden prompt while testing from a shell. Paste the key without `Bearer`:
 
 ```bash
-export LANTIS_BASE_URL='https://getlantis.ai/v1'
+export LANTIS_BASE_URL='https://api.getlantis.ai/v1'
 read -rsp 'LANTIS_API_KEY: ' LANTIS_API_KEY; echo
 export LANTIS_API_KEY
 ```

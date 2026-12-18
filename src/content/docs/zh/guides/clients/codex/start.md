@@ -46,7 +46,7 @@ notepad "$env:CODEX_HOME\config.toml"
 
 ## 保存配置
 
-将下面的内容粘贴到**编辑器**，而不是终端。替换 `YOUR_RESPONSES_MODEL_ID`，示例地址为 `https://getlantis.ai/v1`，实际以控制台为准。
+将下面的内容粘贴到**编辑器**，而不是终端。替换 `YOUR_RESPONSES_MODEL_ID`，地址为 `https://api.getlantis.ai/v1`。
 
 ```toml
 model_provider = "lantis"
@@ -54,7 +54,7 @@ model = "YOUR_RESPONSES_MODEL_ID"
 
 [model_providers.lantis]
 name = "Lantis"
-base_url = "https://getlantis.ai/v1"
+base_url = "https://api.getlantis.ai/v1"
 wire_api = "responses"
 env_key = "LANTIS_API_KEY"
 ```

@@ -7,7 +7,7 @@ description: 使用 Anthropic Messages 接入 Claude Code，并分别指定交�
 
 在 [Lantis 控制台](https://getlantis.ai/console/token)创建密钥。查看[模型与价格](https://getlantis.ai/pricing)，选择密钥有权使用且支持 **Anthropic Messages** 和工具调用的模型。再选一个处理轻量任务的模型。若只有一个可用 ID，可先给两个角色填相同的 ID。
 
-Claude Code 会自行追加 `/v1/messages`。若 API 基址为 `https://getlantis.ai/v1`，则 `ANTHROPIC_BASE_URL` 填 `https://getlantis.ai`。实际以控制台给出的 Anthropic 网关地址为准，保留必要的网关路径前缀。
+Claude Code 会自行追加 `/v1/messages`。API 基址为 `https://api.getlantis.ai/v1`，`ANTHROPIC_BASE_URL` 填 `https://api.getlantis.ai`。不要重复添加 `/v1`。
 
 ## 2. 安装并选择配置方式
 
@@ -37,7 +37,7 @@ $env:ANTHROPIC_AUTH_TOKEN = Read-Host 'Lantis API key' -MaskInput
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://getlantis.ai",
+    "ANTHROPIC_BASE_URL": "https://api.getlantis.ai",
     "ANTHROPIC_MODEL": "YOUR_MAIN_MODEL_ID",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "YOUR_MAIN_MODEL_ID",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "YOUR_MAIN_MODEL_ID",

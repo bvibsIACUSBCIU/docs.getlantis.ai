@@ -7,10 +7,10 @@ description: Envía tu primera solicitud a la API de Chat Completions de Lantis 
 
 Abre [Claves de API](https://getlantis.ai/console/token) y crea una clave para desarrollo. Busca en [Modelos y precios](https://getlantis.ai/pricing) un modelo compatible con Chat Completions al que tu clave tenga acceso. Copia el identificador exacto, no el nombre comercial.
 
-En Bash, sustituye `YOUR_MODEL_ID` por ese identificador. El ejemplo usa `https://getlantis.ai/v1` como URL base. **Si la consola indica otra dirección, usa la de la consola.** Cuando se te solicite, pega la clave sin el prefijo `Bearer`. No aparecerá en pantalla.
+En Bash, sustituye `YOUR_MODEL_ID` por ese identificador. Usa `https://api.getlantis.ai/v1` como URL base. Cuando se te solicite, pega la clave sin el prefijo `Bearer`. No aparecerá en pantalla.
 
 ```bash
-export LANTIS_BASE_URL='https://getlantis.ai/v1'
+export LANTIS_BASE_URL='https://api.getlantis.ai/v1'
 export LANTIS_MODEL='YOUR_MODEL_ID'
 read -rsp 'LANTIS_API_KEY: ' LANTIS_API_KEY; echo
 export LANTIS_API_KEY

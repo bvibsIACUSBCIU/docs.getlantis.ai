@@ -22,7 +22,7 @@ If curl reports `HTTP 000`, it didn't receive an HTTP response. Check the hostna
 
 ## If curl works but the SDK fails
 
-Compare the **final URL** and the model ID. With the example base URL `https://getlantis.ai/v1`, the OpenAI SDK adds `/chat/completions` itself. Use the base URL shown in your console if it differs. Make sure the application has replaced `YOUR_MODEL_ID` with an exact ID from [Models and pricing](https://getlantis.ai/pricing).
+Compare the **final URL** and the model ID. With the example base URL `https://api.getlantis.ai/v1`, the OpenAI SDK adds `/chat/completions` itself. Make sure the application has replaced `YOUR_MODEL_ID` with an exact ID from [Models and pricing](https://getlantis.ai/pricing).
 
 ## Retry without duplicating work
 

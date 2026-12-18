@@ -17,10 +17,10 @@ Authorization: Bearer YOUR_LANTIS_API_KEY
 
 ## 在本地读取密钥
 
-示例使用 `https://getlantis.ai/v1`，**实际基础地址以控制台为准**。在 Bash 中运行以下命令，看到提示后只粘贴密钥，不加 `Bearer`。终端不会显示输入内容。
+外部 API 基础地址为 `https://api.getlantis.ai/v1`。在 Bash 中运行以下命令，看到提示后只粘贴密钥，不加 `Bearer`。终端不会显示输入内容。
 
 ```bash
-export LANTIS_BASE_URL='https://getlantis.ai/v1'
+export LANTIS_BASE_URL='https://api.getlantis.ai/v1'
 read -rsp 'LANTIS_API_KEY: ' LANTIS_API_KEY; echo
 export LANTIS_API_KEY
 ```

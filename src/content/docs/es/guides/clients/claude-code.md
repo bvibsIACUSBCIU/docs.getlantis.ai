@@ -7,7 +7,7 @@ description: Conecta Claude Code mediante Anthropic Messages y asigna modelos al
 
 Crea una [clave de API de Lantis](https://getlantis.ai/console/token). En [modelos y precios](https://getlantis.ai/pricing), busca un modelo autorizado que admita **Anthropic Messages** y herramientas. Elige también uno para tareas ligeras. Si solo tienes un ID compatible, empieza con el mismo para ambas funciones.
 
-Claude Code añade `/v1/messages`. Para la base de ejemplo `https://getlantis.ai/v1`, asigna `https://getlantis.ai` a `ANTHROPIC_BASE_URL`. Si la consola indica otra dirección para Anthropic, usa esa dirección y conserva los prefijos necesarios de la pasarela.
+Claude Code añade `/v1/messages`. Para la URL base `https://api.getlantis.ai/v1`, asigna `https://api.getlantis.ai` a `ANTHROPIC_BASE_URL`. No añadas `/v1` dos veces.
 
 ## 2. Instala y elige cómo configurar
 
@@ -37,7 +37,7 @@ Guarda una copia de `~/.claude/settings.json` (Windows: `%USERPROFILE%\.claude\s
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://getlantis.ai",
+    "ANTHROPIC_BASE_URL": "https://api.getlantis.ai",
     "ANTHROPIC_MODEL": "YOUR_MAIN_MODEL_ID",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "YOUR_MAIN_MODEL_ID",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "YOUR_MAIN_MODEL_ID",

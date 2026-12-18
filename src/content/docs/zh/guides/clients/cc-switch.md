@@ -19,17 +19,17 @@ description: 通过桌面应用分别管理 Codex 和 Claude Code 配置，切�
 
 | 应用 | 基址 | 协议与模型 |
 | --- | --- | --- |
-| [Codex](/zh/guides/clients/codex/) | `https://getlantis.ai/v1` | Responses · `YOUR_RESPONSES_MODEL_ID` |
-| [Claude Code](/zh/guides/clients/claude-code/) | `https://getlantis.ai` | Anthropic Messages · `YOUR_MESSAGES_MODEL_ID` |
+| [Codex](/zh/guides/clients/codex/) | `https://api.getlantis.ai/v1` | Responses · `YOUR_RESPONSES_MODEL_ID` |
+| [Claude Code](/zh/guides/clients/claude-code/) | `https://api.getlantis.ai` | Anthropic Messages · `YOUR_MESSAGES_MODEL_ID` |
 
-实际地址以控制台为准。在 Codex 配置预览中确认 `wire_api = "responses"`。在 Claude Code 中检查主模型和所有启用的别名，包括轻量任务使用的 Haiku。不要手动追加具体操作路径。
+在 Codex 配置预览中确认 `wire_api = "responses"`。在 Claude Code 中检查主模型和所有启用的别名，包括轻量任务使用的 Haiku。不要手动追加具体操作路径。
 
 ### 方式二：添加通用提供商
 
 若当前版本提供“添加通用提供商”，且两个客户端共用同一网关和密钥，可按以下步骤配置：
 
 1. 点击 **+ → 添加通用提供商 → 自定义网关**。
-2. 网关根地址填 `https://getlantis.ai`，网站地址填 `https://getlantis.ai`，在本机输入密钥。
+2. 网关根地址填 `https://api.getlantis.ai`，网站地址填 `https://getlantis.ai`，在本机输入密钥。
 3. 在“启用应用”中仅勾选所需客户端。逐项对照上表，检查生成的基址和模型映射。若无法匹配，改为分别添加。
 4. 保存提供商。不要分享带凭据的配置导出文件或导入链接。
 

@@ -18,7 +18,7 @@ opencode --version
 
 ## 3. Crea la configuración del proyecto
 
-Abre un proyecto de confianza y crea `opencode.json` en la raíz. Si ya existe, incorpora `lantis` a `provider` y actualiza `model`. Sustituye **las dos** apariciones de `YOUR_CHAT_MODEL_ID`. Si la consola indica una URL base distinta de `https://getlantis.ai/v1`, usa la de la consola. El adaptador añade `/chat/completions`.
+Abre un proyecto de confianza y crea `opencode.json` en la raíz. Si ya existe, incorpora `lantis` a `provider` y actualiza `model`. Sustituye **las dos** apariciones de `YOUR_CHAT_MODEL_ID`. Usa la URL base `https://api.getlantis.ai/v1`. El adaptador añade `/chat/completions`.
 
 ```json
 {
@@ -28,7 +28,7 @@ Abre un proyecto de confianza y crea `opencode.json` en la raíz. Si ya existe, 
     "lantis": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Lantis",
-      "options": { "baseURL": "https://getlantis.ai/v1" },
+      "options": { "baseURL": "https://api.getlantis.ai/v1" },
       "models": {
         "YOUR_CHAT_MODEL_ID": { "name": "Lantis Chat" }
       }

@@ -19,17 +19,17 @@ Selecciona la aplicación, pulsa **+**, elige un proveedor personalizado y llám
 
 | Aplicación | URL base | Protocolo y modelo |
 | --- | --- | --- |
-| [Codex](/es/guides/clients/codex/) | `https://getlantis.ai/v1` | Responses · `YOUR_RESPONSES_MODEL_ID` |
-| [Claude Code](/es/guides/clients/claude-code/) | `https://getlantis.ai` | Anthropic Messages · `YOUR_MESSAGES_MODEL_ID` |
+| [Codex](/es/guides/clients/codex/) | `https://api.getlantis.ai/v1` | Responses · `YOUR_RESPONSES_MODEL_ID` |
+| [Claude Code](/es/guides/clients/claude-code/) | `https://api.getlantis.ai` | Anthropic Messages · `YOUR_MESSAGES_MODEL_ID` |
 
-Las direcciones de la consola prevalecen sobre estos ejemplos. En la vista previa de Codex comprueba `wire_api = "responses"`. En Claude Code revisa el modelo principal y todos los alias habilitados, incluido Haiku para tareas ligeras. No añadas la ruta final de la operación.
+En la vista previa de Codex comprueba `wire_api = "responses"`. En Claude Code revisa el modelo principal y todos los alias habilitados, incluido Haiku para tareas ligeras. No añadas la ruta final de la operación.
 
 ### Opción B: un proveedor universal
 
 Si tu versión ofrece **Add Universal Provider**, úsalo solo cuando ambos clientes compartan pasarela y clave.
 
 1. Pulsa **+ → Add Universal Provider → Custom Gateway**.
-2. Indica `https://getlantis.ai` como raíz de la pasarela y `https://getlantis.ai` como sitio web. Introduce la clave localmente.
+2. Indica `https://api.getlantis.ai` como raíz de la pasarela y `https://getlantis.ai` como sitio web. Introduce la clave localmente.
 3. En **Enabled Apps**, selecciona solo los clientes que vas a configurar. Compara las URL generadas y los modelos con la tabla anterior. Si no coinciden, utiliza perfiles separados.
 4. Guarda el proveedor. No compartas perfiles exportados ni enlaces de importación que contengan credenciales.
 

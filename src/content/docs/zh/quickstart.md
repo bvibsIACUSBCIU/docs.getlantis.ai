@@ -7,10 +7,10 @@ description: 使用 curl、Python 或 Node.js 向 Lantis 发送第一条 Chat Co
 
 打开[令牌管理](https://getlantis.ai/console/token)，创建一把用于开发的 API 密钥。在[模型与价格](https://getlantis.ai/pricing)中选择支持 Chat Completions 的模型，确认密钥有权调用该模型，再复制完整的模型 ID。不要用展示名称代替 ID。
 
-将下面的 `YOUR_MODEL_ID` 替换为实际模型 ID，在 Bash 中执行。示例使用 `https://getlantis.ai/v1` 作为基础地址，**实际地址以控制台为准**。看到提示后只粘贴密钥，不加 `Bearer`。输入时终端不会回显。
+将下面的 `YOUR_MODEL_ID` 替换为实际模型 ID，在 Bash 中执行。外部 API 基础地址为 `https://api.getlantis.ai/v1`。看到提示后只粘贴密钥，不加 `Bearer`。输入时终端不会回显。
 
 ```bash
-export LANTIS_BASE_URL='https://getlantis.ai/v1'
+export LANTIS_BASE_URL='https://api.getlantis.ai/v1'
 export LANTIS_MODEL='YOUR_MODEL_ID'
 read -rsp 'LANTIS_API_KEY: ' LANTIS_API_KEY; echo
 export LANTIS_API_KEY

@@ -23,12 +23,12 @@ model = "YOUR_RESPONSES_MODEL_ID"
 
 [model_providers.lantis]
 name = "Lantis"
-base_url = "https://getlantis.ai/v1"
+base_url = "https://api.getlantis.ai/v1"
 wire_api = "responses"
 env_key = "LANTIS_API_KEY"
 ```
 
-`https://getlantis.ai/v1` 是示例，实际地址以控制台为准。Codex 会追加 `/responses`。`env_key` 只填环境变量名，不能填密钥。启动之前按[终端操作教程](/zh/guides/clients/codex/start/)设置 `LANTIS_API_KEY`，无需改动 `auth.json`。
+`https://api.getlantis.ai/v1` 是 API 基础地址。Codex 会追加 `/responses`。`env_key` 只填环境变量名，不能填密钥。启动之前按[终端操作教程](/zh/guides/clients/codex/start/)设置 `LANTIS_API_KEY`，无需改动 `auth.json`。
 
 ## 3. 验证连接
 

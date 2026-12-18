@@ -23,12 +23,12 @@ model = "YOUR_RESPONSES_MODEL_ID"
 
 [model_providers.lantis]
 name = "Lantis"
-base_url = "https://getlantis.ai/v1"
+base_url = "https://api.getlantis.ai/v1"
 wire_api = "responses"
 env_key = "LANTIS_API_KEY"
 ```
 
-Si la consola muestra una URL base distinta de `https://getlantis.ai/v1`, usa la de la consola. Codex añade `/responses`. `env_key` contiene el nombre de la variable, nunca la clave. Exporta `LANTIS_API_KEY` antes de iniciar Codex como indica el [tutorial de terminal](/es/guides/clients/codex/start/). No modifiques `auth.json`.
+Usa la URL base `https://api.getlantis.ai/v1`. Codex añade `/responses`. `env_key` contiene el nombre de la variable, nunca la clave. Exporta `LANTIS_API_KEY` antes de iniciar Codex como indica el [tutorial de terminal](/es/guides/clients/codex/start/). No modifiques `auth.json`.
 
 ## 3. Verifica la conexión
 

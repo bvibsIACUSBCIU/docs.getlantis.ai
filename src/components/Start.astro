@@ -3,9 +3,9 @@ import { ui } from './ui';
 const { locale } = Astro.locals.starlightRoute;
 const { home, models } = ui(locale);
 const steps = {
-  en: ['Quickstart', ['Create an API key', 'Sign in to the console and create a key with access to your chosen model.'], ['Send a request', 'Set the base URL to https://getlantis.ai/v1 and pass your key to curl or the OpenAI SDK.'], ['Choose an endpoint', 'Match the model to your task: chat, coding, image generation, video, or speech.']],
-  es: ['Inicio rápido', ['Crea una clave de API', 'En la consola, crea una clave con acceso al modelo que quieres usar.'], ['Envía una solicitud', 'Usa https://getlantis.ai/v1 como URL base y pasa tu clave a curl o al SDK de OpenAI.'], ['Elige un endpoint', 'Elige el modelo y la interfaz según la tarea: chat, código, imágenes, vídeo o voz.']],
-  zh: ['快速开始', ['创建 API Key', '登录控制台，选择包含目标模型的分组，创建一把 API Key。'], ['发出第一次请求', '将 OpenAI SDK 或 curl 的基础地址设为 https://getlantis.ai/v1，并传入密钥。'], ['选择接口', '根据任务选择对话、编程、图片、视频或语音模型，确认对应的请求格式。']],
+  en: ['Quickstart', ['Create an API key', 'Sign in to the console and create a key with access to your chosen model.'], ['Send a request', 'Set the base URL to https://api.getlantis.ai/v1 and pass your key to curl or the OpenAI SDK.'], ['Choose an endpoint', 'Match the model to your task: chat, coding, image generation, video, or speech.']],
+  es: ['Inicio rápido', ['Crea una clave de API', 'En la consola, crea una clave con acceso al modelo que quieres usar.'], ['Envía una solicitud', 'Usa https://api.getlantis.ai/v1 como URL base y pasa tu clave a curl o al SDK de OpenAI.'], ['Elige un endpoint', 'Elige el modelo y la interfaz según la tarea: chat, código, imágenes, vídeo o voz.']],
+  zh: ['快速开始', ['创建 API Key', '登录控制台，选择包含目标模型的分组，创建一把 API Key。'], ['发出第一次请求', '将 OpenAI SDK 或 curl 的基础地址设为 https://api.getlantis.ai/v1，并传入密钥。'], ['选择接口', '根据任务选择对话、编程、图片、视频或语音模型，确认对应的请求格式。']],
 } as const;
 const [quick, ...items] = steps[locale === 'zh' || locale === 'es' ? locale : 'en'];
 const icons = ['M11 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0Zm0 0h11v4m-5-4v3', 'M5 3h14q3 0 3 3v12q0 3-3 3H5q-3 0-3-3V6q0-3 3-3ZM7 9l3 3-3 3m6 0h4', 'm2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5'];

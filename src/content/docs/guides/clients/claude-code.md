@@ -7,7 +7,7 @@ description: Route Claude Code through Anthropic Messages and map both interacti
 
 Create a [Lantis API key](https://getlantis.ai/console/token). Check [models and pricing](https://getlantis.ai/pricing) for a model your key can use with **Anthropic Messages** and tools. Also choose a model for lightweight tasks. If only one compatible ID is available, start with the same ID for both roles.
 
-Claude Code adds `/v1/messages` itself. For the example API base `https://getlantis.ai/v1`, set `ANTHROPIC_BASE_URL` to `https://getlantis.ai`. Use the Anthropic gateway address specified in your console if different; preserve any required gateway prefix.
+Claude Code adds `/v1/messages` itself. For the API base `https://api.getlantis.ai/v1`, set `ANTHROPIC_BASE_URL` to `https://api.getlantis.ai`. Do not append `/v1` twice.
 
 ## 2. Install and choose a setup method
 
@@ -37,7 +37,7 @@ Back up `~/.claude/settings.json` (Windows: `%USERPROFILE%\.claude\settings.json
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://getlantis.ai",
+    "ANTHROPIC_BASE_URL": "https://api.getlantis.ai",
     "ANTHROPIC_MODEL": "YOUR_MAIN_MODEL_ID",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "YOUR_MAIN_MODEL_ID",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "YOUR_MAIN_MODEL_ID",

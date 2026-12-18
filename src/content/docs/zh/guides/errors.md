@@ -22,7 +22,7 @@ description: 结合 HTTP 状态码和响应中的错误信息定位请求失败�
 
 ## curl 成功，SDK 却报错
 
-先比较两者**最终发出的请求地址**和模型 ID。以 `https://getlantis.ai/v1` 为例，OpenAI SDK 会自动追加 `/chat/completions`，不要把完整请求路径填进基础地址。实际基础地址以控制台为准。再确认应用已经把 `YOUR_MODEL_ID` 替换成[模型与价格](https://getlantis.ai/pricing)中列出的完整 ID。
+先比较两者**最终发出的请求地址**和模型 ID。以 `https://api.getlantis.ai/v1` 为例，OpenAI SDK 会自动追加 `/chat/completions`，不要把完整请求路径填进基础地址。再确认应用已经把 `YOUR_MODEL_ID` 替换成[模型与价格](https://getlantis.ai/pricing)中列出的完整 ID。
 
 ## 避免重复提交
 

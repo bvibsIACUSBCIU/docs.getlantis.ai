@@ -19,17 +19,17 @@ Select the target application, click **+**, choose a custom provider and name it
 
 | App | Base URL | Protocol and model |
 | --- | --- | --- |
-| [Codex](/guides/clients/codex/) | `https://getlantis.ai/v1` | Responses · `YOUR_RESPONSES_MODEL_ID` |
-| [Claude Code](/guides/clients/claude-code/) | `https://getlantis.ai` | Anthropic Messages · `YOUR_MESSAGES_MODEL_ID` |
+| [Codex](/guides/clients/codex/) | `https://api.getlantis.ai/v1` | Responses · `YOUR_RESPONSES_MODEL_ID` |
+| [Claude Code](/guides/clients/claude-code/) | `https://api.getlantis.ai` | Anthropic Messages · `YOUR_MESSAGES_MODEL_ID` |
 
-The console takes precedence over these examples. In the Codex configuration preview check `wire_api = "responses"`. In Claude Code check the main model and all enabled aliases, including Haiku for lightweight tasks. Do not append the final operation path yourself.
+In the Codex configuration preview check `wire_api = "responses"`. In Claude Code check the main model and all enabled aliases, including Haiku for lightweight tasks. Do not append the final operation path yourself.
 
 ### Option B: a universal provider
 
 If your version offers **Add Universal Provider**, use it only when both clients share the gateway and key.
 
 1. Click **+ → Add Universal Provider → Custom Gateway**.
-2. Set the gateway root to `https://getlantis.ai`, the website to `https://getlantis.ai` and enter the key locally.
+2. Set the gateway root to `https://api.getlantis.ai`, the website to `https://getlantis.ai` and enter the key locally.
 3. Under **Enabled Apps**, select only the clients you intend to configure. Check the generated URLs and model mappings against the table above. If they differ, use separate profiles instead.
 4. Save the provider. Never share a profile export or import URL containing credentials.
 
