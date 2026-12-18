@@ -1,0 +1,11 @@
+---
+import PageSidebar from '@astrojs/starlight/components/PageSidebar.astro';
+import { ui } from './ui';
+const t = ui(Astro.locals.starlightRoute.locale);
+---
+<PageSidebar />
+<section class="key-card sl-hidden lg:sl-block">
+  <strong>{t.key}</strong>
+  <p>{t.pitch}</p>
+  <a class="chip primary" href="https://getlantis.ai/console/token">{t.create} <span>→</span></a>
+</section>

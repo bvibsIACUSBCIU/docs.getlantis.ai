@@ -1,0 +1,38 @@
+---
+import Sidebar from '@astrojs/starlight/components/Sidebar.astro';
+import { Icon } from '@astrojs/starlight/components';
+import { ui } from './ui';
+const t = ui(Astro.locals.starlightRoute.locale);
+---
+<label class="filter"><Icon name="magnifier"/><input type="search" placeholder={t.filter} aria-label={t.filter} /></label>
+<div id="pages"><Sidebar /></div>
+<p id="no-pages" hidden role="status">{t.empty}</p>
+<div class="mobile-links">
+  <a href="https://getlantis.ai/pricing">{t.models} ↗</a>
+  <a href="https://getlantis.ai/">{t.site} ↗</a>
+  <a href="https://getlantis.ai/console">{t.console} ↗</a>
+</div>
+<script>
+  const input = document.querySelector<HTMLInputElement>('.filter input')!;
+  const groups = document.querySelectorAll<HTMLDetailsElement>('#pages details');
+  const initial = new Map<HTMLDetailsElement, boolean>();
+  input.oninput = () => {
+    const term = input.value.trim().toLowerCase();
+    let total = 0;
+    for (const group of groups) {
+      if (!initial.has(group)) initial.set(group, group.open);
+      let count = 0;
+      const category = group.querySelector('summary')!.textContent;
+      for (const link of group.querySelectorAll('a')) {
+        const matches = `${category} ${link.textContent}`.toLowerCase().includes(term);
+        link.closest('li')!.hidden = !matches;
+        if (matches) count++;
+      }
+      group.closest('li')!.hidden = !count;
+      group.open = term ? !!count : initial.get(group)!;
+      total += count;
+    }
+    if (!term) initial.clear();
+    document.querySelector<HTMLElement>('#no-pages')!.hidden = !!total;
+  };
+</script>

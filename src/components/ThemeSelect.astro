@@ -1,0 +1,34 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+const { t } = Astro.locals;
+---
+<label class="chip theme-picker" title={t('themeSelect.accessibleLabel')}>
+  <Icon name="moon" /><Icon name="sun" /><Icon name="laptop" />
+  <select aria-label={t('themeSelect.accessibleLabel')}>
+    <option value="dark">{t('themeSelect.dark')}</option>
+    <option value="light">{t('themeSelect.light')}</option>
+    <option value="auto">{t('themeSelect.auto')}</option>
+  </select>
+</label>
+<script>
+  const media = matchMedia('(prefers-color-scheme: light)');
+  const selectors = document.querySelectorAll<HTMLSelectElement>('.theme-picker select');
+  function apply(mode: string) {
+    selectors.forEach(select => select.value = mode);
+    document.documentElement.dataset.theme = mode === 'auto' ? (media.matches ? 'light' : 'dark') : mode;
+  }
+  try { apply(localStorage.getItem('lantis-docs-theme') || 'dark'); } catch { apply('dark'); }
+  selectors.forEach(select => select.onchange = () => {
+    apply(select.value);
+    try { localStorage.setItem('lantis-docs-theme', select.value); } catch {}
+  });
+  media.onchange = () => { if (selectors[0]?.value === 'auto') apply('auto'); };
+</script>
+<style>
+  .theme-picker { position: relative; width: 2.4rem; padding: 0; }
+  select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+  .theme-picker:focus-within { outline: 2px solid var(--gold); }
+  label:has([value=dark]:not(:checked)) :global(svg:first-child),
+  label:has([value=light]:not(:checked)) :global(svg:nth-child(2)),
+  label:has([value=auto]:not(:checked)) :global(svg:nth-child(3)) { display: none; }
+</style>

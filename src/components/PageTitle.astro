@@ -1,0 +1,59 @@
+---
+import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import { Icon } from '@astrojs/starlight/components';
+import { ui } from './ui';
+const { entry, sidebar, locale } = Astro.locals.starlightRoute;
+const t = ui(locale);
+const category = sidebar.find(group => group.type === 'group' && group.entries.some(item => item.type === 'link' && item.isCurrent));
+---
+{category && <div class="eyebrow" data-pagefind-ignore>{category.label}</div>}
+<div class="title-row">
+  <PageTitle />
+  {category && <div class="copy-actions print:hidden" data-pagefind-ignore>
+    <button class="chip" id="copy-page" data-success={t.copied} data-error={t.failed} aria-label={t.copy}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>
+      <span aria-live="polite">{t.copy}</span>
+    </button>
+    <button class="chip" aria-label={t.more} popovertarget="copy-menu"><Icon name="down-caret" /></button>
+    <div id="copy-menu" popover="auto"><button id="copy-link">{t.link}</button><button id="save-text">{t.save}</button></div>
+  </div>}
+</div>
+{category && <p class="lead">{entry.data.description}</p>}
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('#copy-page');
+  if (copy) {
+    const menu = document.querySelector<HTMLElement>('#copy-menu')!;
+    const label = copy.querySelector('span')!;
+    const initial = label.textContent;
+    let timer: number;
+    function content() {
+      const article = document.querySelector('.sl-markdown-content')!.cloneNode(true) as HTMLElement;
+      article.querySelectorAll('button, .sl-anchor-link, [aria-hidden=true], style, script').forEach(node => node.remove());
+      article.querySelectorAll('div.ec-line, p, li, h2, h3, tr, pre, strong, article').forEach(el => el.after('\n'));
+      article.querySelectorAll('td, th').forEach(el => el.after('\t'));
+      return [document.querySelector('h1')!.textContent, document.querySelector('.lead')!.textContent, article.textContent.trim()].join('\n\n');
+    }
+    async function write(text: string) {
+      menu.hidePopover();
+      try { await navigator.clipboard.writeText(text); label.textContent = copy!.dataset.success!; }
+      catch { label.textContent = copy!.dataset.error!; }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => label.textContent = initial, 2000);
+    }
+    copy.onclick = () => write(content());
+    document.querySelector<HTMLButtonElement>('#copy-link')!.onclick = () => write(location.href);
+    document.querySelector<HTMLButtonElement>('#save-text')!.onclick = () => {
+      menu.hidePopover();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content()], {type:'text/plain;charset=utf-8'}));
+      a.download = `Lantis-${document.querySelector('h1')!.textContent}.txt`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    menu.addEventListener('beforetoggle', () => {
+      const box = copy.parentElement!.getBoundingClientRect();
+      menu.style.top = `${box.bottom + 6}px`;
+      menu.style.right = `${innerWidth - box.right}px`;
+    });
+  }
+</script>

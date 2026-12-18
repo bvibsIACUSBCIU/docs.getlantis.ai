@@ -1,0 +1,7 @@
+<script is:inline>
+  try {
+    const preference = localStorage.getItem('lantis-docs-theme') || 'dark';
+    document.documentElement.dataset.theme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : preference;
+  } catch { document.documentElement.dataset.theme = 'dark'; }
+</script>

@@ -1,0 +1,29 @@
+---
+title: Introduction
+description: Create an API key, send your first request, and connect Codex or Claude Code. Learn how to choose an interface for chat, images, video, and speech.
+---
+
+import Start from '../../components/Start.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Lantis gives you one gateway to models from providers such as OpenAI, Anthropic, Google, and DeepSeek. Check the [model catalog](https://getlantis.ai/pricing) for current prices and availability before you start.
+
+## Get started
+
+<Start />
+
+## What Lantis provides
+
+<div id="endpoints" class="features">
+  <article><strong>One gateway for different tasks</strong><p>Use Chat Completions for conversations, Responses for compatible coding agents, and the media interface listed for your image, video, or speech model.</p></article>
+  <article><strong>Use your existing SDK</strong><p>For an OpenAI-compatible model, set the base URL, key, and model ID. Check the supported parameters before switching models.</p></article>
+</div>
+
+## Explore the docs
+
+<CardGrid>
+  <LinkCard title="One key, many models" href="/guides/authentication/" description="Use a single Bearer token and a consistent base URL across your server-side integrations." />
+  <LinkCard title="OpenAI-compatible requests" href="/quickstart/" description="Keep your existing SDK and change the base URL, key, and model ID." />
+  <LinkCard title="Usage you can reconcile" href="/guides/usage-and-cost/" description="Read usage from responses and match it against your Lantis console logs." />
+  <LinkCard title="Coding assistants" href="/guides/clients/codex/" description="Configure Codex, Claude Code, OpenCode, and CC-Switch without exposing your key." />
+</CardGrid>
