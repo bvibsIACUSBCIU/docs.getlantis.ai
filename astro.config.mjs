@@ -16,6 +16,7 @@ export default defineConfig({
       customCss: ['./src/styles/docs.css'],
       components: {
         Header: './src/components/Header.astro',
+        Footer: './src/components/Footer.astro',
         Sidebar: './src/components/Sidebar.astro',
         PageTitle: './src/components/PageTitle.astro',
         PageSidebar: './src/components/PageSidebar.astro',
@@ -30,6 +31,10 @@ export default defineConfig({
         {
           label: 'Coding agents', translations: { 'zh-CN': '接入编程助手', es: 'Asistentes de programación' },
           items: ['codex', 'codex/start', 'claude-code', 'opencode', 'cc-switch'].map(name => `guides/clients/${name}`),
+        },
+        {
+          label: 'Legal', translations: { 'zh-CN': '法律与政策', es: 'Legal y políticas' },
+          items: ['terms', 'privacy-policy', 'usage-policy', 'user-agreement'],
         },
       ],
     }),

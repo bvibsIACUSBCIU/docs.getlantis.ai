@@ -134,4 +134,15 @@
   .toolbar starlight-lang-select select { width: 7.5rem; }
   .toolbar .brand { gap: .3rem; }
 }
+.legal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.25rem;
+  margin-top: .25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: .82rem;
+}
+.legal-footer a { color: var(--muted); text-decoration: none; }
+.legal-footer a:hover { color: var(--gold); }
 @media (max-width: 24rem) { .toolbar starlight-lang-select { display: none; } }

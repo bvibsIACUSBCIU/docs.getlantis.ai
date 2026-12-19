@@ -1,0 +1,14 @@
+---
+const routeLocale = Astro.locals.starlightRoute.locale;
+const locale = routeLocale === 'zh' || routeLocale === 'es' ? routeLocale : 'en';
+const links = {
+  en: [['Terms of Service', 'terms'], ['Privacy Policy', 'privacy-policy'], ['Platform Usage Rules', 'usage-policy'], ['User Agreement', 'user-agreement']],
+  es: [['Términos del servicio', 'terms'], ['Política de privacidad', 'privacy-policy'], ['Normas de uso de la plataforma', 'usage-policy'], ['Acuerdo de usuario', 'user-agreement']],
+  zh: [['服务条款', 'terms'], ['隐私政策', 'privacy-policy'], ['平台使用规范', 'usage-policy'], ['用户协议', 'user-agreement']],
+} as const;
+const items = links[locale];
+const prefix = locale === 'en' ? '' : `/${locale}`;
+---
+<nav class="legal-footer" aria-label="Legal">
+  {items.map(([label, slug]) => <a href={`${prefix}/${slug}/`}>{label}</a>)}
+</nav>
