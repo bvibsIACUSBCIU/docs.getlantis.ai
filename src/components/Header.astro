@@ -4,12 +4,13 @@ import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
 import ThemeSelect from './ThemeSelect.astro';
 import { ui } from './ui';
 const t = ui(Astro.locals.starlightRoute.locale);
+const isModels = /^\/(?:(?:es|zh)\/)?models(?:\/|$)/.test(Astro.url.pathname);
 ---
 <div class="toolbar">
-  <a class="brand" href={t.home}><img src="/favicon.svg" width="30" height="30" alt=""/>Lantis</a>
+  <a class="brand" href={t.home} aria-label="Lantis Docs"><img src="/lantis-logo.png" width="760" height="215" alt="Lantis" /></a>
   <span class="slash" aria-hidden="true">/</span>
   <a class="chip guides" href={t.home}>{t.guides}</a>
-  <a class="models" href="https://getlantis.ai/pricing">{t.models}</a>
+  <a class="models" href={`${t.home}models/`} aria-current={isModels ? 'page' : undefined}>{t.models}</a>
   <div class="search-box"><Search /></div>
   <LanguageSelect />
   <ThemeSelect />

@@ -2,23 +2,71 @@
 import Sidebar from '@astrojs/starlight/components/Sidebar.astro';
 import { Icon } from '@astrojs/starlight/components';
 import { ui } from './ui';
-const t = ui(Astro.locals.starlightRoute.locale);
+const { locale } = Astro.locals.starlightRoute;
+const t = ui(locale);
+const lang = locale === 'zh' || locale === 'es' ? locale : 'en';
+const isModels = /^\/(?:(?:es|zh)\/)?models(?:\/|$)/.test(Astro.url.pathname);
+const current = Astro.url.pathname;
+const labels = {
+  en: { overview: 'Overview', text: 'Text', image: 'Image', video: 'Video', textModels: 'Text models', chat: 'Chat Completions', responses: 'Responses', anthropic: 'Anthropic Messages', imageModels: 'Image models', videoModels: 'Video models' },
+  es: { overview: 'Descripción general', text: 'Texto', image: 'Imagen', video: 'Vídeo', textModels: 'Modelos de texto', chat: 'Chat Completions', responses: 'Responses', anthropic: 'Anthropic Messages', imageModels: 'Modelos de imagen', videoModels: 'Modelos de vídeo' },
+  zh: { overview: '总览', text: '文本', image: '图片', video: '视频', textModels: '文本模型', chat: 'Chat Completions', responses: 'Responses', anthropic: 'Anthropic Messages', imageModels: '图片模型', videoModels: '视频模型' },
+} as const;
+const m = labels[lang];
+const h = t.home;
 ---
 <label class="filter"><Icon name="magnifier"/><input type="search" placeholder={t.filter} aria-label={t.filter} /></label>
-<div id="pages"><Sidebar /></div>
+{isModels ? (
+  <div id="pages">
+    <ul class="top-level model-nav">
+      <li><a class="large" href={`${h}models/`} aria-current={current === `${h}models/` ? 'page' : undefined}>{m.overview}</a></li>
+      <li>
+        <details open>
+          <summary><span class="group-label"><span class="large">{m.text}</span></span><Icon name="right-caret" class="caret" size="1rem" /></summary>
+          <ul>
+            <li><a href={`${h}models/text/`} aria-current={current === `${h}models/text/` ? 'page' : undefined}>{m.textModels}</a></li>
+            <li><a href={`${h}models/text/#chat-completions`}>{m.chat}</a></li>
+            <li><a href={`${h}models/text/#responses`}>{m.responses}</a></li>
+            <li><a href={`${h}models/text/#anthropic-messages`}>{m.anthropic}</a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details open>
+          <summary><span class="group-label"><span class="large">{m.image}</span></span><Icon name="right-caret" class="caret" size="1rem" /></summary>
+          <ul><li><a href={`${h}models/image/`} aria-current={current === `${h}models/image/` ? 'page' : undefined}>{m.imageModels}</a></li></ul>
+        </details>
+      </li>
+      <li>
+        <details open>
+          <summary><span class="group-label"><span class="large">{m.video}</span></span><Icon name="right-caret" class="caret" size="1rem" /></summary>
+          <ul><li><a href={`${h}models/video/`} aria-current={current === `${h}models/video/` ? 'page' : undefined}>{m.videoModels}</a></li></ul>
+        </details>
+      </li>
+    </ul>
+  </div>
+) : (
+  <div id="pages"><Sidebar /></div>
+)}
 <p id="no-pages" hidden role="status">{t.empty}</p>
 <div class="mobile-links">
-  <a href="https://getlantis.ai/pricing">{t.models} ↗</a>
+  <a href={`${h}models/`}>{t.models} →</a>
   <a href="https://getlantis.ai/">{t.site} ↗</a>
   <a href="https://getlantis.ai/console">{t.console} ↗</a>
 </div>
 <script>
   const input = document.querySelector<HTMLInputElement>('.filter input')!;
   const groups = document.querySelectorAll<HTMLDetailsElement>('#pages details');
+  const topLinks = document.querySelectorAll<HTMLAnchorElement>('#pages > ul > li > a');
   const initial = new Map<HTMLDetailsElement, boolean>();
   input.oninput = () => {
     const term = input.value.trim().toLowerCase();
     let total = 0;
+    for (const link of topLinks) {
+      const matches = link.textContent!.toLowerCase().includes(term);
+      link.closest('li')!.hidden = !matches;
+      if (matches) total++;
+    }
     for (const group of groups) {
       if (!initial.has(group)) initial.set(group, group.open);
       let count = 0;

@@ -6,7 +6,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Lantis Docs',
-      favicon: '/favicon.svg',
+      favicon: '/favicon.png',
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },

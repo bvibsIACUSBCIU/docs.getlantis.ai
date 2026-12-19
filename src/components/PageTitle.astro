@@ -4,12 +4,14 @@ import { Icon } from '@astrojs/starlight/components';
 import { ui } from './ui';
 const { entry, sidebar, locale } = Astro.locals.starlightRoute;
 const t = ui(locale);
-const category = sidebar.find(group => group.type === 'group' && group.entries.some(item => item.type === 'link' && item.isCurrent));
+const isModels = /^\/(?:(?:es|zh)\/)?models(?:\/|$)/.test(Astro.url.pathname);
+const categoryLabel = sidebar.find(group => group.type === 'group' && group.entries.some(item => item.type === 'link' && item.isCurrent))?.label
+  ?? (isModels ? (locale === 'zh' ? '模型' : locale === 'es' ? 'Modelos' : 'Models') : undefined);
 ---
-{category && <div class="eyebrow" data-pagefind-ignore>{category.label}</div>}
+{categoryLabel && <div class="eyebrow" data-pagefind-ignore>{categoryLabel}</div>}
 <div class="title-row">
   <PageTitle />
-  {category && <div class="copy-actions print:hidden" data-pagefind-ignore>
+  {categoryLabel && <div class="copy-actions print:hidden" data-pagefind-ignore>
     <button class="chip" id="copy-page" data-success={t.copied} data-error={t.failed} aria-label={t.copy}>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>
       <span aria-live="polite">{t.copy}</span>
@@ -18,7 +20,7 @@ const category = sidebar.find(group => group.type === 'group' && group.entries.s
     <div id="copy-menu" popover="auto"><button id="copy-link">{t.link}</button><button id="save-text">{t.save}</button></div>
   </div>}
 </div>
-{category && <p class="lead">{entry.data.description}</p>}
+{categoryLabel && <p class="lead">{entry.data.description}</p>}
 <script>
   const copy = document.querySelector<HTMLButtonElement>('#copy-page');
   if (copy) {

@@ -1,0 +1,56 @@
+---
+const { locale } = Astro.locals.starlightRoute;
+const lang = locale === 'zh' || locale === 'es' ? locale : 'en';
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const copy = {
+  en: {
+    items: [
+      ['Text models', 'Chat Completions, Responses, and Anthropic Messages. Pick a model on the pricing page.', 'text'],
+      ['Image models', 'OpenAI Images, Gemini native image, Wan, and Seedream, each with its own request format.', 'image'],
+      ['Video models', 'Seedance, Wan, Kling, MiniMax, and Runway asynchronous task models.', 'video'],
+    ],
+  },
+  es: {
+    items: [
+      ['Modelos de texto', 'Chat Completions, Responses y Anthropic Messages. Elige un modelo en la página de precios.', 'text'],
+      ['Modelos de imagen', 'OpenAI Images, imagen nativa de Gemini, Wan y Seedream, cada uno con su propio formato de solicitud.', 'image'],
+      ['Modelos de vídeo', 'Modelos de tareas asíncronas como Seedance, Wan, Kling, MiniMax y Runway.', 'video'],
+    ],
+  },
+  zh: {
+    items: [
+      ['文本模型', 'Chat Completions、Responses 和 Anthropic Messages，在价格页选择可用模型。', 'text'],
+      ['图片模型', 'OpenAI 图片、Gemini 原生图片、Wan 和 Seedream，每个模型保留各自的请求格式。', 'image'],
+      ['视频模型', 'Seedance、Wan、Kling、MiniMax 和 Runway 等异步任务模型。', 'video'],
+    ],
+  },
+} as const;
+const items = copy[lang].items;
+const icons = {
+  text: 'M6 2h9l4 4v16H6zM14 2v5h5M9 12h7M9 16h7',
+  image: 'M4 4h16v16H4zM8 9a1.5 1.5 0 1 0 0-.01M21 15l-5-5-9 9',
+  video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
+};
+---
+<div class="model-cards not-content">
+  {items.map(([title, description, slug]) => (
+    <a class="model-card" href={`${prefix}/models/${slug}/`}>
+      <span class="model-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d={icons[slug]} /></svg>
+      </span>
+      <span class="model-copy"><strong>{title}</strong><p>{description}</p></span>
+      <span class="model-arrow" aria-hidden="true">→</span>
+    </a>
+  ))}
+</div>
+<style>
+  .model-cards { display: grid; gap: .85rem; margin-top: 2rem; }
+  .model-card { display: flex; align-items: center; gap: 1.15rem; padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--panel); color: inherit; text-decoration: none; transition: border-color .15s ease, background .15s ease; }
+  .model-card:hover { border-color: var(--gold); background: var(--lift); }
+  .model-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.45rem; height: 2.45rem; flex-shrink: 0; border: 1px solid var(--line); border-radius: .5rem; background: var(--lift); color: var(--sl-color-white); }
+  .model-copy { min-width: 0; flex: 1; }
+  .model-copy strong { display: block; color: var(--sl-color-white); font-size: .98rem; font-weight: 650; line-height: 1.3; }
+  .model-copy p { margin: .3rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+  .model-arrow { color: var(--muted); font-size: 1.1rem; flex-shrink: 0; }
+  .model-card:hover .model-arrow { color: var(--gold); }
+</style>
